@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Nova Bank",
+    "slug": "nova-bank",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "novabank",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#073022"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.aistudio.clearledger.mvwqzr",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.aistudio.clearledger.mvwqzr",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#073022"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-web-browser"
+    ]
+  }
+}

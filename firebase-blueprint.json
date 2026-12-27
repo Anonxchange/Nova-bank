@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and ledger metadata stored strictly per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated user UID (immutable)" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "currencyCode": { "type": "string", "enum": ["USD", "EUR", "GBP", "CAD", "AUD"] },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "hideBalances": { "type": "boolean" },
+        "sampleSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "currencyCode", "themeMode", "hideBalances", "sampleSeeded", "createdAt", "updatedAt"]
+    },
+    "PlanningAccount": {
+      "title": "PlanningAccount",
+      "description": "Virtual personal planning account or budget envelope (no live bank link).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["CHECKING", "SAVINGS", "ENVELOPE", "RESERVE"] },
+        "codeSuffix": { "type": "string", "description": "4-character display tag only" },
+        "balanceCents": { "type": "integer", "description": "Simulated balance in integer cents" },
+        "monthlyLimitCents": { "type": "integer", "description": "Optional monthly planning target/cap in cents" },
+        "paused": { "type": "boolean" },
+        "accentHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "accountType", "codeSuffix", "balanceCents", "monthlyLimitCents", "paused", "accentHex", "createdAt", "updatedAt"]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Income, expense, or internal virtual transfer logged by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "accountId": { "type": "string" },
+        "accountName": { "type": "string" },
+        "toAccountId": { "type": "string" },
+        "toAccountName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["SALARY", "FREELANCE", "HOUSING", "FOOD", "TRANSPORT", "UTILITIES", "ENTERTAINMENT", "HEALTH", "SHOPPING", "TRANSFER", "OTHER"] },
+        "txType": { "type": "string", "enum": ["INCOME", "EXPENSE", "TRANSFER"] },
+        "amountCents": { "type": "integer" },
+        "note": { "type": "string" },
+        "entryDateEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "accountId", "accountName", "title", "category", "txType", "amountCents", "note", "entryDateEpochMs", "createdAt", "updatedAt"]
+    },
+    "CategoryBudget": {
+      "title": "CategoryBudget",
+      "description": "Monthly spending cap for a specific category.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["HOUSING", "FOOD", "TRANSPORT", "UTILITIES", "ENTERTAINMENT", "HEALTH", "SHOPPING", "OTHER"] },
+        "limitCents": { "type": "integer" },
+        "monthKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "category", "limitCents", "monthKey", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "User savings target and progress tracker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "targetCents": { "type": "integer" },
+        "savedCents": { "type": "integer" },
+        "targetDateLabel": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "targetCents", "savedCents", "targetDateLabel", "iconKey", "createdAt", "updatedAt"]
+    },
+    "RecurringBill": {
+      "title": "RecurringBill",
+      "description": "Monthly recurring bill reminder.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "amountCents": { "type": "integer" },
+        "dueDay": { "type": "integer" },
+        "category": { "type": "string", "enum": ["HOUSING", "FOOD", "TRANSPORT", "UTILITIES", "ENTERTAINMENT", "HEALTH", "SHOPPING", "OTHER"] },
+        "paidMonthKey": { "type": "string" },
+        "autopayNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "amountCents", "dueDay", "category", "paidMonthKey", "autopayNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user preferences and settings"
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/PlanningAccount" },
+      "description": "User virtual planning accounts"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/LedgerTransaction" },
+      "description": "User income, expense, and transfer entries"
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/CategoryBudget" },
+      "description": "User monthly category budgets"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User savings goals"
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/RecurringBill" },
+      "description": "User recurring bill reminders"
+    }
+  }
+}

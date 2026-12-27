@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Nova Bank</string>
+    <string name="auth_headline">Clarity for every dollar you plan.</string>
+    <string name="auth_subhead">Track virtual accounts, monthly budgets, savings goals, and recurring bills in one calm cloud-synced workspace.</string>
+    <string name="auth_google_button">Sign in with Google</string>
+    <string name="auth_disclosure">Personal planning ledger only — no live bank connections, real transfers, or credential storage.</string>
+    <string name="badge_planning_ledger">Planning Ledger</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_wallets">Wallets</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_add_entry">Add Entry</string>
+    <string name="action_move_funds">Move Funds</string>
+    <string name="action_new_goal">New Goal</string>
+    <string name="action_add_bill">Add Bill</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="section_virtual_accounts">Virtual Accounts</string>
+    <string name="section_spending_pulse">Spending Pulse</string>
+    <string name="section_recent_activity">Recent Activity</string>
+    <string name="section_monthly_budgets">Monthly Budgets</string>
+    <string name="empty_transactions_title">No entries match yet</string>
+    <string name="empty_transactions_body">Adjust your filter or tap Add Entry to record an income, expense, or internal move.</string>
+    <string name="empty_goals_title">No savings goals yet</string>
+    <string name="empty_goals_body">Set a target for an emergency cushion, trip, or big purchase.</string>
+    <string name="empty_bills_title">No recurring bills yet</string>
+    <string name="empty_bills_body">Add monthly reminders so nothing sneaks up on your plan.</string>
+</resources>
