@@ -36,5 +36,11 @@
     "@babel/core": "^7.25.2",
     "@types/react": "~18.3.12",
     "typescript": "^5.3.3"
+  },
+  "resolutions": {
+    "sax": "1.4.1"
+  },
+  "overrides": {
+    "sax": "1.4.1"
   }
 }
