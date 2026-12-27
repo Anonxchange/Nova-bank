@@ -28,6 +28,16 @@
     "web": {
       "bundler": "metro"
     },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
+        }
+      ]
+    ],
     "extra": {
       "eas": {
         "projectId": "1aca16c2-0e0e-4c18-8875-99cbbbc0db54"
