@@ -2,6 +2,7 @@
   "expo": {
     "name": "Nova Bank",
     "slug": "nova-bank",
+    "owner": "anonimoux007",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "novabank",
@@ -26,6 +27,11 @@
     },
     "web": {
       "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "1aca16c2-0e0e-4c18-8875-99cbbbc0db54"
+      }
     }
   }
 }
